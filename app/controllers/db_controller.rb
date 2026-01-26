@@ -2,7 +2,6 @@ class DbController < ApplicationController
   def show
     conn = ActiveRecord::Base.connection
 
-    # Crée une table si elle n'existe pas
     conn.execute <<~SQL
       CREATE TABLE IF NOT EXISTS health_checks (
         id SERIAL PRIMARY KEY,
@@ -11,13 +10,11 @@ class DbController < ApplicationController
       );
     SQL
 
-    # Écriture
     conn.execute <<~SQL
       INSERT INTO health_checks (message)
       VALUES ('Hello from PostgreSQL via Dokku');
     SQL
 
-    # Lecture
     result = conn.execute <<~SQL
       SELECT message FROM health_checks
       ORDER BY created_at DESC
